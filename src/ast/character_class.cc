@@ -198,8 +198,8 @@ String CharacterClass::convert_to_string() const {
 
 void CharacterClass::merge(const CharacterClass& cc) {
     dash |= cc.dash;
-    content += cc.content;
-    tokenize();
+    // content contains PEG escapes, while tokens hold the decoded ranges.
+    tokens.insert(tokens.end(), cc.tokens.begin(), cc.tokens.end());
     update_content();
 }
 
