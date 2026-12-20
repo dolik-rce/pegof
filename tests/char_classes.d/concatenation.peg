@@ -1,4 +1,4 @@
-main <- A B C D E F
+main <- A B C D E F G
 
 A <- [a-d] / [c-f]
 
@@ -11,3 +11,5 @@ D <- [XY] / [Z]*
 E <- [-pqr] / [stu]
 
 F <- [^I-K] / [^M-O]
+
+G <- [\u0080-\uD7FF] / [\uE000-\uDBFF\uDFFF]
